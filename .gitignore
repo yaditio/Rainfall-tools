@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build / packaging output
+dist/
+build/
+
+# Development scratch output (test runs, smoke runs, repro logs)
+_dev/*.txt
+_dev/__pycache__/
+
+# Local notes / prompts not meant for the repository
+prompt.txt
+
+# Local QGIS style database (not part of the plugin source)
+symbology-style.db
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

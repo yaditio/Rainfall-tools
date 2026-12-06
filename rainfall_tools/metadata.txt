@@ -1,0 +1,28 @@
+[general]
+name=Rainfall Tools
+qgisMinimumVersion=4.0
+qgisMaximumVersion=4.99
+description=Historical rainfall download, manual rainfall data management, and spatial rainfall interpolation.
+about=Rainfall Tools provides three workflows inside QGIS:
+ 1. Download historical precipitation from the Open-Meteo archive API.
+ 2. Enter, import, validate, and export multi-station rainfall observations.
+ 3. Interpolate rainfall spatially using arithmetic mean, Thiessen polygons, or IDW.
+ Rainfall data is provided by Open-Meteo (https://open-meteo.com), licensed
+ under the Attribution 4.0 International licence (CC BY 4.0), see
+ https://open-meteo.com/en/licence.
+ This plugin is free software: it is licensed under the GNU Affero General
+ Public License version 3 (AGPL-3.0); see the LICENSE file or
+ https://www.gnu.org/licenses/.
+version=1.0.0
+author=Rainfall Tools
+email=rainfall.tools@example.com
+category=Analysis
+tags=rainfall,precipitation,hydrology,open-meteo,idw,thiessen,interpolation
+homepage=
+repository=
+tracker=
+icon=resources/icon.svg
+experimental=False
+deprecated=False
+hasProcessingProvider=no
+supportsQt6=True

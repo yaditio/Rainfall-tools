@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8fb8de"/>
+      <stop offset="100%" stop-color="#5b87b5"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4aa3df"/>
+      <stop offset="100%" stop-color="#1f6fa8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- cloud -->
+  <path d="M18 34a10 10 0 0 1 1.6-19.9 14 14 0 0 1 26.2 3.2A9 9 0 0 1 46 34z"
+        fill="url(#cloud)" stroke="#3f6b96" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- raindrops -->
+  <path d="M20 40c0 3-2.2 5-4.6 5S11 43 11 40s4.5-8 4.5-8S20 37 20 40z" fill="url(#drop)"/>
+  <path d="M34 44c0 3-2.2 5-4.6 5S25 47 25 44s4.5-8 4.5-8S34 41 34 44z" fill="url(#drop)"/>
+  <path d="M48 40c0 3-2.2 5-4.6 5S39 43 39 40s4.5-8 4.5-8S48 37 48 40z" fill="url(#drop)"/>
+
+  <!-- ground line -->
+  <path d="M8 56h48" stroke="#3f6b96" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
