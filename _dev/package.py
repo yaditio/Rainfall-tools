@@ -25,6 +25,9 @@ EXCLUDED_NAMES = {"__pycache__", "tests"}
 #: Top-level files inside the plugin folder that ship in the zip.
 INCLUDED_SUFFIXES = (".py", ".txt", ".svg", ".zip")
 
+#: Extensionless files inside the plugin folder that ship in the zip.
+INCLUDED_NAMES = {"LICENSE"}
+
 
 def read_version() -> str:
     """Read the version from ``metadata.txt``."""
@@ -44,7 +47,7 @@ def collect_files() -> list[tuple[str, str]]:
         for name in sorted(files):
             if name.endswith(".pyc"):
                 continue
-            if not name.endswith(INCLUDED_SUFFIXES):
+            if not name.endswith(INCLUDED_SUFFIXES) and name not in INCLUDED_NAMES:
                 continue
             absolute = os.path.join(root, name)
             arcname = os.path.join(

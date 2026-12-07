@@ -1,26 +1,24 @@
 [general]
 name=Rainfall Tools
-qgisMinimumVersion=4.0
+qgisMinimumVersion=3.44.16
 qgisMaximumVersion=4.99
 description=Historical rainfall download, manual rainfall data management, and spatial rainfall interpolation.
-about=Rainfall Tools provides three workflows inside QGIS:
- 1. Download historical precipitation from the Open-Meteo archive API.
- 2. Enter, import, validate, and export multi-station rainfall observations.
- 3. Interpolate rainfall spatially using arithmetic mean, Thiessen polygons, or IDW.
- Rainfall data is provided by Open-Meteo (https://open-meteo.com), licensed
- under the Attribution 4.0 International licence (CC BY 4.0), see
- https://open-meteo.com/en/licence.
- This plugin is free software: it is licensed under the GNU Affero General
- Public License version 3 (AGPL-3.0); see the LICENSE file or
- https://www.gnu.org/licenses/.
-version=1.0.0
-author=Rainfall Tools
-email=rainfall.tools@example.com
+about=Rainfall Tools provides four workflows inside QGIS:
+ 1. Download historical precipitation from the Open-Meteo archive API (ERA5), and meteostats (Ground observations station)
+ 2. Download observed daily rainfall from Meteostat ground weather stations by country, city and station.
+ 3. Enter, import, validate, and export station rainfall observations.
+ 4. Interpolate rainfall spatially using arithmetic mean, Thiessen polygons, or IDW.
+ Open-Meteo data (https://open-meteo.com) is licensed under the Attribution 4.0 International licence (CC BY 4.0), see https://open-meteo.com/en/licence.
+ Meteostat station observations (https://meteostat.net) are served from https://data.meteostat.net under the Attribution 4.0 International licence (CC BY 4.0), see https://meteostat.net/terms/license.
+ This plugin is free software: it is licensed under the GNU Affero General Public License version 3 (AGPL-3.0); see the LICENSE file or https://www.gnu.org/licenses/.
+version=1.1.0
+author=Y. Aditio
+email=aditioarch@gmail.com
 category=Analysis
-tags=rainfall,precipitation,hydrology,open-meteo,idw,thiessen,interpolation
-homepage=
-repository=
-tracker=
+tags=rainfall,precipitation,hydrology,open-meteo,meteostat,idw,thiessen,interpolation
+homepage=https://github.com/yaditio/Rainfall-tools
+repository=https://github.com/yaditio/Rainfall-tools
+tracker=https://github.com/yaditio/Rainfall-tools/issues
 icon=resources/icon.svg
 experimental=False
 deprecated=False
