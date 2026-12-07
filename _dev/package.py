@@ -23,7 +23,7 @@ DIST_DIR = os.path.join(PROJECT_ROOT, "dist")
 EXCLUDED_NAMES = {"__pycache__", "tests"}
 
 #: Top-level files inside the plugin folder that ship in the zip.
-INCLUDED_SUFFIXES = (".py", ".txt", ".svg")
+INCLUDED_SUFFIXES = (".py", ".txt", ".svg", ".zip")
 
 
 def read_version() -> str:

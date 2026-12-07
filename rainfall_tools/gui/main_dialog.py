@@ -1,4 +1,4 @@
-"""Main dock widget hosting the three Rainfall Tools tabs."""
+"""Main dock widget hosting the four Rainfall Tools tabs."""
 
 from __future__ import annotations
 
@@ -21,15 +21,16 @@ from qgis.PyQt.QtWidgets import (
 from ..core.rainfall_repository import InMemoryRainfallRepository, RainfallRepository
 from .interpolation_widget import InterpolationWidget
 from .manual_rainfall_widget import ManualRainfallWidget
+from .meteostat_widget import MeteostatWidget
 from .openmeteo_widget import OpenMeteoWidget
 
 TAB_OPENMETEO = 0
-TAB_MANUAL = 1
-TAB_INTERPOLATION = 2
-
+TAB_METEOSTAT = 1
+TAB_MANUAL = 2
+TAB_INTERPOLATION = 3
 
 class RainfallToolsDock(QgsDockWidget):
-    """Dockable panel containing the Open-Meteo, Manual and Interpolation tabs.
+    """Dockable panel containing the Open-Meteo, Meteostat, Manual and Interpolation tabs.
 
     Args:
         repository: Shared data store. Defaults to a fresh in-memory repository.
@@ -54,10 +55,12 @@ class RainfallToolsDock(QgsDockWidget):
 
         self.tabs = QTabWidget()
         self.openmeteo_widget = OpenMeteoWidget(self._repository)
+        self.meteostat_widget = MeteostatWidget(self._repository)
         self.manual_widget = ManualRainfallWidget(self._repository)
         self.interpolation_widget = InterpolationWidget(self._repository)
 
         self.tabs.addTab(self.openmeteo_widget, "Open-Meteo")
+        self.tabs.addTab(self.meteostat_widget, "Meteostat")
         self.tabs.addTab(self.manual_widget, "Manual Rainfall")
         self.tabs.addTab(self.interpolation_widget, "Interpolation")
         self.tabs.currentChanged.connect(self._on_tab_changed)
@@ -78,7 +81,7 @@ class RainfallToolsDock(QgsDockWidget):
         footer_layout.setContentsMargins(0, 0, 0, 0)
         footer_layout.addStretch(1)
         self.help_button = QPushButton("Help…")
-        self.help_button.setToolTip("Show a short guide to the three tabs.")
+        self.help_button.setToolTip("Show a short guide to the four tabs.")
         self.help_button.clicked.connect(self._show_help)
         footer_layout.addWidget(self.help_button)
         layout.addWidget(footer)
@@ -117,7 +120,7 @@ class RainfallToolsDock(QgsDockWidget):
 
 
 class HelpDialog(QDialog):
-    """Short usage guide for the three tabs."""
+    """Short usage guide for the four tabs."""
 
     def __init__(self, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
@@ -137,13 +140,21 @@ class HelpDialog(QDialog):
 
 HELP_HTML = """
 <h2>Rainfall Tools</h2>
-<p>Three tabs share one data repository.</p>
+<p>Four tabs share one data repository.</p>
 
 <h3>Open-Meteo</h3>
 <p>Pick a location (type coordinates or click the map), choose a period,
 model and interval, then press <b>Download</b>. Data downloads in the
 background and lands in the shared repository. <b>Export CSV…</b> writes it
 to a file with a provenance header.</p>
+
+<h3>Meteostat</h3>
+<p>Pick a country, a city and a weather station in the city's region,
+choose a period and interval, then press <b>Download</b>. The station
+database is downloaded once and cached. <b>Save to Repository</b> stores
+the station and its observations in the shared repository (visible in
+Manual Rainfall); <b>Export CSV…</b> and <b>Export Excel…</b> write the
+downloaded series to a file without touching the repository.</p>
 
 <h3>Manual Rainfall</h3>
 <p>Each station is one row; the <i>Dates…</i> button opens a per-station
@@ -196,6 +207,9 @@ Interpolation tab (default EPSG:32748).</li>
 <li>Rainfall data is provided by <a
 href="https://open-meteo.com">Open-Meteo</a>, licensed under
 <a href="https://open-meteo.com/en/licence">CC BY 4.0</a>.</li>
+<li>Rainfall data is provided by <a
+href="https://meteostat.net">Meteostat</a>, licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
 <li>Rainfall Tools is free software under the GNU Affero General Public
 License version 3 (AGPL-3.0).</li>
 </ul>

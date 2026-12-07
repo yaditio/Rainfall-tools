@@ -91,6 +91,68 @@ def export_dataset_to_csv(
     return destination
 
 
+def export_dataset_to_excel(
+    dataset: RainfallDataset,
+    path: Union[str, Path],
+    *,
+    include_metadata: bool = True,
+) -> Path:
+    """Write a dataset to a long-format Excel workbook.
+
+    The ``rainfall`` worksheet mirrors :func:`export_dataset_to_csv`: one row
+    per observation, the same column order, missing rainfall as an empty cell.
+    Provenance metadata is written to a separate ``metadata`` worksheet so the
+    data sheet stays machine readable.
+
+    :param dataset: Data to write.
+    :param path: Destination file path. Parent directories are created.
+    :param include_metadata: Write the ``metadata`` worksheet.
+    :returns: The resolved destination path.
+    :raises ExportError: when the file cannot be written.
+    """
+    try:
+        from openpyxl import Workbook
+    except ImportError as exc:  # pragma: no cover - openpyxl ships with QGIS
+        raise ExportError(f"openpyxl is not available: {exc}") from exc
+
+    destination = Path(path)
+    try:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        workbook = Workbook()
+        sheet = workbook.active
+        sheet.title = "rainfall"
+        sheet.append(list(CSV_COLUMNS))
+        for observation in dataset.observations:
+            station = dataset.stations.get(observation.station_id)
+            sheet.append(
+                [
+                    observation.station_id,
+                    station.station_name if station else "",
+                    station.x if station else None,
+                    station.y if station else None,
+                    station.crs_authid if station else "",
+                    observation.timestamp.isoformat(),
+                    observation.rainfall_mm,
+                    observation.interval.value,
+                    observation.quality_flag.value,
+                ]
+            )
+        if include_metadata:
+            meta_sheet = workbook.create_sheet("metadata")
+            meta_sheet.append(["key", "value"])
+            for line in _metadata_lines(dataset):
+                text = line[len(METADATA_PREFIX):]
+                if ": " in text:
+                    key, value = text.split(": ", 1)
+                    meta_sheet.append([key, value])
+                else:
+                    meta_sheet.append([text, ""])
+        workbook.save(str(destination))
+    except OSError as exc:
+        raise ExportError(f"Cannot write {destination}: {exc}") from exc
+
+    return destination
+
 def _metadata_lines(dataset: RainfallDataset) -> list[str]:
     """Render the provenance block for a dataset."""
     lines = [
