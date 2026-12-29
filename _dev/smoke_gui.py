@@ -55,10 +55,10 @@ def main() -> int:
         print("\n[2] Build the dock widget")
         dock = RainfallToolsDock()
         check("dock constructed", dock is not None)
-        check("three tabs present", dock.tab_count() == 3, f"got {dock.tab_count()}")
+        check("four tabs present", dock.tab_count() == 4, f"got {dock.tab_count()}")
         check(
             "tab titles correct",
-            dock.tab_titles() == ["Open-Meteo", "Manual Rainfall", "Interpolation"],
+            dock.tab_titles() == ["Open-Meteo", "Meteostat", "Manual Rainfall", "Interpolation"],
             f"got {dock.tab_titles()}",
         )
 
@@ -1083,8 +1083,8 @@ def main() -> int:
         # Help dialog builds and carries the guide text.
         from rainfall_tools.gui.main_dialog import HELP_HTML, HelpDialog
 
-        check("help text mentions the three tabs", all(
-            word in HELP_HTML for word in ("Open-Meteo", "Manual Rainfall", "Interpolation")
+        check("help text mentions the four tabs", all(
+            word in HELP_HTML for word in ("Open-Meteo", "Meteostat", "Manual Rainfall", "Interpolation")
         ))
         help_dialog = HelpDialog(dock)
         check("help dialog builds", help_dialog.windowTitle().startswith("Rainfall Tools"))

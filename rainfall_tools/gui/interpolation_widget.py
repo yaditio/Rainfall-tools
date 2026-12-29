@@ -88,7 +88,9 @@ class InterpolationWidget(QWidget):
         form.addRow("Rainfall date:", self.date_combo)
 
         self.boundary_layer_combo = QgsMapLayerComboBox()
-        self.boundary_layer_combo.setFilters(QgsMapLayerProxyModel.PolygonLayer)
+        self.boundary_layer_combo.setFilters(
+            QgsMapLayerProxyModel.Filter.PolygonLayer
+        )
         self.boundary_layer_combo.setAllowEmptyLayer(True)
         self.boundary_layer_combo.layerChanged.connect(self._on_boundary_changed)
         form.addRow("Boundary layer:", self.boundary_layer_combo)
@@ -351,8 +353,9 @@ class InterpolationWidget(QWidget):
             if crs_from_authid(authid).isGeographic():
                 return
             self.analysis_crs.set_authid(authid)
-        except Exception:  # noqa: BLE001 - suggestion is best-effort only
-            pass
+        except (RuntimeError, ValueError):
+            # Suggestion is best-effort only; keep the current CRS on failure.
+            return
 
     def _populate_features(self) -> None:
         """Fill the checklist with every polygon feature of the layer."""

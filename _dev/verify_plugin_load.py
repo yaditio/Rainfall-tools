@@ -93,7 +93,7 @@ def main() -> int:
         meta = qu.pluginMetadata("rainfall_tools", "name")
         check("metadata name is 'Rainfall Tools'", meta == "Rainfall Tools", f"got {meta!r}")
         version = qu.pluginMetadata("rainfall_tools", "version")
-        check("metadata version is 1.0.0", version == "1.0.0", f"got {version!r}")
+        check("metadata version is 1.1.0", version == "1.1.0", f"got {version!r}")
         min_ver = qu.pluginMetadata("rainfall_tools", "qgisMinimumVersion")
         check("qgisMinimumVersion is 4.0", min_ver == "4.0", f"got {min_ver!r}")
         category = qu.pluginMetadata("rainfall_tools", "category")
@@ -127,11 +127,11 @@ def main() -> int:
             plugin._toggle_dock(True)
             check("dock created", getattr(plugin, "dock", None) is not None)
             if plugin.dock is not None:
-                check("dock has 3 tabs", plugin.dock.tab_count() == 3, f"got {plugin.dock.tab_count()}")
+                check("dock has 4 tabs", plugin.dock.tab_count() == 4, f"got {plugin.dock.tab_count()}")
                 check(
                     "dock tab titles",
                     plugin.dock.tab_titles()
-                    == ["Open-Meteo", "Manual Rainfall", "Interpolation"],
+                    == ["Open-Meteo", "Meteostat", "Manual Rainfall", "Interpolation"],
                     f"got {plugin.dock.tab_titles()}",
                 )
 

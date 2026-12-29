@@ -33,10 +33,10 @@ class TestMetadata(unittest.TestCase):
     def setUp(self):
         self.meta = _read_metadata()
 
-    def test_version_is_1_0_0(self):
-        self.assertEqual(self.meta["version"], "1.0.0")
+    def test_version_is_1_1_1(self):
+        self.assertEqual(self.meta["version"], "1.1.1")
 
-    def test_minimum_version_is_4_0(self):
+    def test_minimum_version_is_qgis_4(self):
         self.assertEqual(self.meta["qgisMinimumVersion"], "4.0")
 
     def test_not_experimental(self):
@@ -147,7 +147,7 @@ class TestPackager(unittest.TestCase):
         finally:
             sys.path.pop(0)
 
-        self.assertEqual(packaging.read_version(), "1.0.0")
+        self.assertEqual(packaging.read_version(), "1.1.1")
 
 
 if __name__ == "__main__":

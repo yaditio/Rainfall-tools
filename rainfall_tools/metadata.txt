@@ -1,6 +1,6 @@
 [general]
 name=Rainfall Tools
-qgisMinimumVersion=3.44.16
+qgisMinimumVersion=4.0
 qgisMaximumVersion=4.99
 description=Historical rainfall download, manual rainfall data management, and spatial rainfall interpolation.
 about=Rainfall Tools provides four workflows inside QGIS:
@@ -11,7 +11,7 @@ about=Rainfall Tools provides four workflows inside QGIS:
  Open-Meteo data (https://open-meteo.com) is licensed under the Attribution 4.0 International licence (CC BY 4.0), see https://open-meteo.com/en/licence.
  Meteostat station observations (https://meteostat.net) are served from https://data.meteostat.net under the Attribution 4.0 International licence (CC BY 4.0), see https://meteostat.net/terms/license.
  This plugin is free software: it is licensed under the GNU Affero General Public License version 3 (AGPL-3.0); see the LICENSE file or https://www.gnu.org/licenses/.
-version=1.1.0
+version=1.1.1
 author=Y. Aditio
 email=aditioarch@gmail.com
 category=Analysis

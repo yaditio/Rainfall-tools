@@ -97,5 +97,5 @@ class RainfallToolsPlugin:
         """Show the help dialog (creating the dock first if needed)."""
         if self.dock is None:
             self._toggle_dock(True)
-        assert self.dock is not None
-        self.dock._show_help()
+        if self.dock is not None:
+            self.dock._show_help()
